@@ -10,6 +10,11 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
 
 server:
   port: 8001
@@ -18,3 +23,9 @@ eureka:
   client:
     service-url:
       defaultZone: http://localhost:8761/eureka/
+
+# Constantes RabbitMQ (leídas por RabbitMQConfig)
+rabbitmq:
+  exchange: usuarios.exchange
+  queue: productos.usuarios.creados
+  routing-key: usuario.creado

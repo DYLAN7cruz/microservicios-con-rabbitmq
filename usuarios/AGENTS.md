@@ -21,3 +21,26 @@ La IA fue utilizada para generar desde cero una estructura de microservicio esca
 
 ## 🌐 Configuración de Spring Cloud
 * Configuración rápida del archivo `application.yaml` para habilitar **Eureka Client** y registrar el microservicio exitosamente en el Service Discovery local.
+
+## 📝 Prompt (Instrucción) Base para Generación de Microservicios
+Con la siguiente instrucción proporcionada a la IA, fuimos capaces de automatizar la creación completa de un nuevo microservicio (como el de Productos), replicando la misma arquitectura escalable:
+
+```text
+necesito que me generes en el proyecto de [nombre_del_proyecto] esta estructura:
+- controller
+- service
+- service.impl
+- repository
+- entity
+- dto 
+- exception 
+- validations
+
+y generame esto nomas:
+- GET (listar)
+- GET by ID
+- POST
+
+los valores que sean: id: uuid, [lista_de_campos_con_sus_tipos]
+```
+*Este prompt sirvió como plantilla para que la IA estructurara, codificara y configurara un servicio completo listo para compilar.*

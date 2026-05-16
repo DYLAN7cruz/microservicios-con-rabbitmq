@@ -6,6 +6,8 @@ import com.dylan.cruz.usuarios.dto.UsuarioResponseDTO;
 import com.dylan.cruz.usuarios.entity.Usuario;
 import com.dylan.cruz.usuarios.exception.UsuarioNotFoundException;
 import com.dylan.cruz.usuarios.mapper.UsuarioMapper;
+import com.dylan.cruz.usuarios.messaging.dto.UsuarioEventDTO;
+import com.dylan.cruz.usuarios.messaging.publisher.UsuarioEventPublisher;
 import com.dylan.cruz.usuarios.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,6 +24,7 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final UsuarioMapper usuarioMapper;
+    private final UsuarioEventPublisher usuarioEventPublisher;
 
     // GET - Listar todos con paginación
     @Transactional(readOnly = true)
@@ -50,6 +53,17 @@ public class UsuarioService {
     public UsuarioResponseDTO crear(UsuarioRequestDTO dto) {
         Usuario usuario = usuarioMapper.toEntity(dto);
         Usuario guardado = usuarioRepository.save(usuario);
+
+        // Publicar evento a RabbitMQ de forma asíncrona
+        UsuarioEventDTO evento = UsuarioEventDTO.builder()
+                .id(guardado.getId())
+                .nombres(guardado.getNombres())
+                .apellidos(guardado.getApellidos())
+                .email(guardado.getEmail())
+                .evento("USUARIO_CREADO")
+                .build();
+        usuarioEventPublisher.publicarUsuarioCreado(evento);
+
         return usuarioMapper.toResponseDTO(guardado);
     }
 
